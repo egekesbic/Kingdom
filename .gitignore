@@ -1,0 +1,61 @@
+# Unity-generated data and local editor state (project root only)
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+
+# IDE metadata and generated project files
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Temporary files, crash dumps, and logs
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*~
+*.log
+*.dmp
+*.crash
+*.stackdump
+/[Cc]rashReports/
+
+# Operating system noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.secret
+secrets.json
+secrets.*.json
+credentials.json
+
+# Keep Unity source content and identity files trackable:
+# Assets (including .meta), Packages, ProjectSettings, AGENTS.md, and this file.
