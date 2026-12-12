@@ -21,7 +21,7 @@ public static class CursorManager
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == "GameScene") HideCursor();
+        if (scene.name == "GameScene") ShowCursor();
         else if (scene.name == "MenuScene" || scene.name == "LobbyScene") ShowCursor();
     }
 }

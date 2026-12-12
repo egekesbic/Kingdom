@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public enum PlayerMovementState { Idle, Walk, Run, Jump, Fall }
 
 [RequireComponent(typeof(NetworkObject), typeof(CharacterController), typeof(OwnerNetworkTransform))]
+[RequireComponent(typeof(PlayerInteraction))]
 public class PlayerMovement : NetworkBehaviour
 {
     [Header("References")]
@@ -32,6 +33,7 @@ public class PlayerMovement : NetworkBehaviour
     private InputAction sprintAction;
     private float verticalVelocity;
     private float pitch;
+    private bool spawnReady;
 
     public PlayerMovementState MovementState { get; private set; }
     public Vector2 MoveDirection { get; private set; }
@@ -55,11 +57,10 @@ public class PlayerMovement : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        controller.enabled = IsOwner;
+        controller.enabled = false;
         if (!IsOwner) return;
 
-        if (playerCamera != null)
-            playerCamera.gameObject.SetActive(true);
+
 
         localActions = Instantiate(inputActions);
         playerMap = localActions.FindActionMap("Player", true);
@@ -68,12 +69,13 @@ public class PlayerMovement : NetworkBehaviour
         jumpAction = playerMap.FindAction("Jump", true);
         sprintAction = playerMap.FindAction("Sprint", true);
         playerMap.Enable();
-        CursorManager.SetCursor(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "GameScene");
+        CursorManager.ShowCursor();
     }
 
     private void Update()
     {
-        if (!IsSpawned || !IsOwner || playerMap == null) return;
+        if (!IsSpawned || !IsOwner || !spawnReady || playerMap == null) return;
+        if (Cursor.visible) return;
 
         Vector2 look = lookAction.ReadValue<Vector2>();
         bool isMouse = lookAction.activeControl != null &&
@@ -106,8 +108,22 @@ public class PlayerMovement : NetworkBehaviour
             MovementState = sprintAction.IsPressed() ? PlayerMovementState.Run : PlayerMovementState.Walk;
     }
 
+    [Rpc(SendTo.Owner)]
+    public void CompleteSpawnRpc(Vector3 position, Quaternion rotation)
+    {
+        if (!IsOwner) return;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        GetComponent<OwnerNetworkTransform>().Teleport(position, rotation, transform.localScale);
+        verticalVelocity = 0f;
+        controller.enabled = true;
+        if (playerCamera != null) playerCamera.gameObject.SetActive(true);
+        spawnReady = true;
+        CursorManager.HideCursor();
+    }
     public override void OnNetworkDespawn()
     {
+        spawnReady = false;
         if (IsOwner)
         {
             if (playerMap != null) playerMap.Disable();

@@ -3,6 +3,7 @@ using System;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using Unity.Services.Relay;
+using Unity.Services.Core;
 using Unity.Services.Relay.Models;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -34,6 +35,12 @@ public class HostGameManager
 
         try
         {
+           await UnityServices.InitializeAsync();
+           if (await AuthenticationHandler.DoAuth() != ClientAuthenticationState.Authenticated)
+           {
+               Debug.LogError("Relay host could not start: authentication failed.");
+               return;
+           }
            _allocation = await RelayService.Instance.CreateAllocationAsync(MAX_CONNECTIONS);
         }
         catch(Exception exception)

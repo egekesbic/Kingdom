@@ -13,8 +13,9 @@ public static class AuthenticationHandler
 
     public static async UniTask<ClientAuthenticationState> DoAuth(int MaxTries = 5)
     {
-        if (State == ClientAuthenticationState.Authenticated)
+        if (AuthenticationService.Instance.IsSignedIn && AuthenticationService.Instance.IsAuthorized)
         {
+            State = ClientAuthenticationState.Authenticated;
             return State;
         }
 
@@ -24,6 +25,7 @@ public static class AuthenticationHandler
             return State;
         }
 
+        State = ClientAuthenticationState.NotAuthenticated;
         await SignAnonymouslyAsync(MaxTries);
 
         return State;
@@ -49,6 +51,9 @@ public static class AuthenticationHandler
         {
             try
             {
+                if (AuthenticationService.Instance.IsSignedIn && !AuthenticationService.Instance.IsAuthorized)
+                    AuthenticationService.Instance.SignOut();
+
                 await AuthenticationService.Instance.SignInAnonymouslyAsync();
 
                 if (AuthenticationService.Instance.IsSignedIn && AuthenticationService.Instance.IsAuthorized)

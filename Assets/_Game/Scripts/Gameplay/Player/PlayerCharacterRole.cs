@@ -16,6 +16,8 @@ public class PlayerCharacterRole : NetworkBehaviour
     private readonly NetworkVariable<CharacterRole> role = new NetworkVariable<CharacterRole>(
         CharacterRole.Dark, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+    public CharacterRole CurrentRole => role.Value;
+
     public override void OnNetworkSpawn()
     {
         role.OnValueChanged += OnRoleChanged;
