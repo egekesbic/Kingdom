@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e7729c9bb075d4429fedf179273235b, type: 3}
+  m_Name: LostChronicle
+  m_EditorClassIdentifier: Assembly-CSharp::ChroniclePuzzleData
+  events:
+  - id: 0
+    title: The Promise
+    description: Two hands share a single candle. Neither will face the dark alone.
+    sprite: {fileID: 0}
+  - id: 1
+    title: The Letter
+    description: A folded confession bears Father's unbroken seal.
+    sprite: {fileID: 0}
+  - id: 2
+    title: The Eclipse
+    description: The sun disappears behind a silver rim above the manor.
+    sprite: {fileID: 0}
+  - id: 3
+    title: The Betrayal
+    description: A familiar voice speaks a secret meant for two.
+    sprite: {fileID: 0}
+  - id: 4
+    title: The Departure
+    description: A trunk sits on the carriage step. One seat is empty.
+    sprite: {fileID: 0}
+  - id: 5
+    title: The Reunion
+    description: Two worn keys turn together in the old lock.
+    sprite: {fileID: 0}
+  evidence:
+  - evidenceId: L1
+    requiredCharacterRole: 0
+    evidenceTitle: The Promise
+    evidenceContent: The Promise was made before the Eclipse.
+    evidenceSprite: {fileID: 0}
+  - evidenceId: L2
+    requiredCharacterRole: 0
+    evidenceTitle: A Broken Memory
+    evidenceContent: Exactly two events occurred between the Promise and the Betrayal, with the Betrayal occurring later.
+    evidenceSprite: {fileID: 0}
+  - evidenceId: L3
+    requiredCharacterRole: 0
+    evidenceTitle: The Hidden Letter
+    evidenceContent: The Letter was written before the Eclipse.
+    evidenceSprite: {fileID: 0}
+  - evidenceId: D1
+    requiredCharacterRole: 1
+    evidenceTitle: The Departure
+    evidenceContent: The Departure occurred immediately after the Betrayal.
+    evidenceSprite: {fileID: 0}
+  - evidenceId: D2
+    requiredCharacterRole: 1
+    evidenceTitle: The Final Memory
+    evidenceContent: The Reunion was the final event.
+    evidenceSprite: {fileID: 0}
+  - evidenceId: D3
+    requiredCharacterRole: 1
+    evidenceTitle: The Forgotten Letter
+    evidenceContent: The Letter was not the first event.
+    evidenceSprite: {fileID: 0}
+  solution: 000000000100000002000000030000000400000005000000i

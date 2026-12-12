@@ -3,12 +3,12 @@ using UnityEngine;
 public sealed class ReflectionVisualEffects : MonoBehaviour
 {
     public Transform lightCrystal,darkCrystal,centralCrystal,centralRing,ringBack;
-    public Transform[] physicalMirrors,anchors,hinges;
+    public Transform[] physicalMirrors,anchors;
     public LineRenderer[] lightBeamRenderers,darkBeamRenderers;
     public ParticleSystem completionParticles;
     public AudioSource completionAudio;
     public PostProcessingController post;
-    Quaternion[] rest=new Quaternion[4],open=new Quaternion[4];
+    Quaternion[] rest=new Quaternion[4];
     Vector3 origin;
 
     void Awake()
@@ -17,8 +17,6 @@ public sealed class ReflectionVisualEffects : MonoBehaviour
         for(int i=0;i<4;i++)
         {
             rest[i]=physicalMirrors[i].localRotation;
-            open[i]=hinges[i].localRotation;
-            hinges[i].localRotation=Quaternion.identity;
         }
     }
 
@@ -75,7 +73,6 @@ public sealed class ReflectionVisualEffects : MonoBehaviour
                 var m=physicalMirrors[i];
                 var goal=rest[i]*Quaternion.Euler(0,90*ReflectionMirrorState.Facing(bits,i,false),0);
                 m.localRotation=Quaternion.RotateTowards(m.localRotation,goal,420*Time.deltaTime);
-                if(done) hinges[i].localRotation=Quaternion.RotateTowards(hinges[i].localRotation,open[i],95*Time.deltaTime);
             }
             if(done) centralCrystal.position=origin+Vector3.up*Mathf.SmoothStep(0,.45f,t);
             yield return null;

@@ -208,13 +208,11 @@ public static partial class ReflectionPuzzleSetup
         fx.ringBack=visuals.Find("Receiver Ring Back");
         fx.physicalMirrors=new Transform[4];
         fx.anchors=new Transform[4];
-        fx.hinges=new Transform[4];
+        PuzzleDoorSetup.BindReflection(p);
         for(int i=0;i<4;i++)
         {
             var pivot=fx.physicalMirrors[i]=visuals.Find("MagicMirror_"+(char)('A'+i)+"/RotationPivot");
             fx.anchors[i]=pivot.Find("BeamAnchor");
-            fx.hinges[i]=room.Find("Doors/Open Double Door X"+(i<2?"-":"")+"2.5 Z36/"+(i%2==0?"Left":"Right")+" Hinge");
-            if(!fx.hinges[i]) throw new System.Exception("Check mirror room doors");
         }
         fx.lightCrystal=Bind(room,"Light",p.views[0]);
         fx.darkCrystal=Bind(room,"Dark",p.views[1]);

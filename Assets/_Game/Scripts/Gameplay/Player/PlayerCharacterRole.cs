@@ -17,6 +17,7 @@ public class PlayerCharacterRole : NetworkBehaviour
         CharacterRole.Dark, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     public CharacterRole CurrentRole => role.Value;
+    public event System.Action RoleReady;
 
     public override void OnNetworkSpawn()
     {
@@ -31,6 +32,7 @@ public class PlayerCharacterRole : NetworkBehaviour
         }
 
         ApplyRole(role.Value);
+        RoleReady?.Invoke();
     }
 
     public override void OnNetworkDespawn()
@@ -41,6 +43,7 @@ public class PlayerCharacterRole : NetworkBehaviour
     private void OnRoleChanged(CharacterRole previous, CharacterRole current)
     {
         ApplyRole(current);
+        RoleReady?.Invoke();
     }
 
     [Rpc(SendTo.ClientsAndHost)]
