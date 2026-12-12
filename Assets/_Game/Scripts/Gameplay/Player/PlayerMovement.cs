@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public enum PlayerMovementState { Idle, Walk, Run, Jump, Fall }
 
 [RequireComponent(typeof(NetworkObject), typeof(CharacterController), typeof(OwnerNetworkTransform))]
-[RequireComponent(typeof(PlayerInteraction))]
+[RequireComponent(typeof(PlayerInteraction), typeof(PlayerCameraEffects))]
 public class PlayerMovement : NetworkBehaviour
 {
     [Header("References")]
@@ -38,10 +38,16 @@ public class PlayerMovement : NetworkBehaviour
     public PlayerMovementState MovementState { get; private set; }
     public Vector2 MoveDirection { get; private set; }
     public float MovementSpeed { get; private set; }
+    public float VerticalVelocity => verticalVelocity;
+    public float SprintSpeed => sprintSpeed;
+    public Camera PlayerCamera => playerCamera;
+    public bool SpawnReady => spawnReady;
+    public Vector2 LookInput { get; private set; }
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        if (!TryGetComponent<PlayerCameraEffects>(out _)) gameObject.AddComponent<PlayerCameraEffects>();
 
         // CharacterController owns movement and gravity on the player.
         // A dynamic Rigidbody on the same object would also move it in FixedUpdate.
@@ -78,6 +84,7 @@ public class PlayerMovement : NetworkBehaviour
         if (Cursor.visible) return;
 
         Vector2 look = lookAction.ReadValue<Vector2>();
+        LookInput = look;
         bool isMouse = lookAction.activeControl != null &&
                        lookAction.activeControl.device is Mouse;
         float lookScale = isMouse ? mouseSensitivity : gamepadLookSpeed * Time.deltaTime;

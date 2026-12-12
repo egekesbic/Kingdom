@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 6343438902915920117}
   - component: {fileID: 4758480569400084321}
   - component: {fileID: 82169976764276055}
+  - component: {fileID: 1488692246745012701}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -247,8 +248,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkTransformExpanded: 1
   AutoOwnerAuthorityTickOffset: 1
-  PositionInterpolationType: 0
-  RotationInterpolationType: 0
+  PositionInterpolationType: 1
+  RotationInterpolationType: 1
   ScaleInterpolationType: 0
   PositionLerpSmoothing: 1
   PositionMaxInterpolationTime: 0.1
@@ -258,7 +259,7 @@ MonoBehaviour:
   ScaleMaxInterpolationTime: 0.1
   AuthorityMode: 1
   TickSyncChildren: 0
-  UseUnreliableDeltas: 0
+  UseUnreliableDeltas: 1
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
@@ -277,7 +278,7 @@ MonoBehaviour:
   InLocalSpace: 0
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
-  SlerpPosition: 1
+  SlerpPosition: 0
 --- !u!114 &82169976764276055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,6 +298,46 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &1488692246745012701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 266705173619436398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9306953e8aa8e384ca068bbe47aebb6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraEffects
+  ShowTopMostFoldoutHeaderGroup: 1
+  globalEffectIntensity: 1
+  enableHeadBob: 1
+  bobAmplitude: 0.012
+  bobFrequency: 7
+  bobSmoothing: 8
+  enableCameraSway: 1
+  swayIntensity: 0.025
+  swayLimit: 1
+  swaySmoothing: 10
+  enableSprintFov: 1
+  sprintFovIncrease: 3
+  fovSmoothing: 5
+  enableJumpEffect: 1
+  enableLandingEffect: 1
+  jumpAmplitude: 0.015
+  landingAmplitude: 0.025
+  jumpSmoothing: 9
+  landingSmoothing: 12
+  enableBreathing: 1
+  breathingAmplitude: 0.002
+  breathingFrequency: 1.2
+  enableMovementInertia: 1
+  inertiaAmplitude: 0.012
+  inertiaSmoothing: 7
+  enableCameraTilt: 1
+  tiltAmplitude: 1
+  tiltSmoothing: 7
 --- !u!1 &577445621545443291
 GameObject:
   m_ObjectHideFlags: 0
