@@ -15,10 +15,10 @@ public static partial class ReflectionPuzzleSetup
             {
                 d=ScriptableObject.CreateInstance<ReflectionPuzzleData>();
                 d.title=new[]{"Reflection","Contradiction","Eclipse"}[i];
-                d.initial=new[]{0,85,170}[i];
+                d.initial=new[]{0,0,170}[i];
                 d.rows=i==0?new[]{"...#...","L1.....","....#..","...R...","..#....",".....2D","...#..."}:
                     i==1?new[]{"..#....","L1.....","...#...",".4.R.3.","..#....",".....2D","....#.."}:
-                    new[]{"..#....","L1.v.2.","..#..v.",".g.R.3.","...g.#.","...4..D","..#...."};
+                    new[]{"..#....","L1.v.2.",".g#..v.",".g.R.3.","...g.#.",".v.4..D","..#...."};
                 if(i==0) d.rows[3]=".3.R.4.";
                 d.links=i==0?new int[4]:i==1?new[]{-2,0,4,0}:new[]{-2,3,4,0};
                 ReflectionPuzzleValidator.Validate(d);
