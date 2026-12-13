@@ -193,7 +193,7 @@ public class UIManager : MonoBehaviour
     {
         if (mainCanvas == null)
             foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-                if (canvas.isRootCanvas && canvas.GetComponent<ParadoxPastUI>() == null)
+                if (canvas.isRootCanvas && canvas.GetComponent<ResonancePuzzleUI>() == null)
                 {
                     mainCanvas = canvas;
                     break;

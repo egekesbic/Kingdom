@@ -26,8 +26,7 @@ public sealed class ChroniclePuzzleUI : MonoBehaviour
         shadow=!controller.IsHost;
         journal.Initialize(shadow);
         foreach(var item in controller.data.events) cards[(int)item.id].Bind(item);
-        foreach(var image in GetComponentsInChildren<Image>(true))
-            if(image.sprite) image.color=Color.white;
+        
     }
     bool Begin()
     {
@@ -41,6 +40,7 @@ public sealed class ChroniclePuzzleUI : MonoBehaviour
         if(!Begin()) return;
         journal.Collect(book);
         var item=book.evidence;
+        journal.Diagram(item.evidenceId,true);
         bookTitle.text=item.evidenceTitle;
         bookContent.text=item.evidenceContent;
         bookImage.sprite=book.Illustration;
@@ -49,6 +49,11 @@ public sealed class ChroniclePuzzleUI : MonoBehaviour
         reading.SetActive(true);
         scroll.StopMovement();
         scroll.content.anchoredPosition=Vector2.zero;
+    }
+    public void Notebook()
+    {
+        if(reading.activeSelf){reading.SetActive(false);board.SetActive(true);journal.ShowPage();Arrange();Refresh();}
+        else if(!opened&&journal.Count>0)Open();
     }
     public void Open()
     {
@@ -75,7 +80,7 @@ public sealed class ChroniclePuzzleUI : MonoBehaviour
         bool filled=ChroniclePuzzleData.Filled(puzzle.Board);
         confirm.interactable=!puzzle.Complete && filled && journal.Ready && !puzzle.Confirmed(shadow);
         reset.interactable=!puzzle.Complete;
-        status.text=puzzle.Failed?"The memories do not align.":!journal.Ready?"Collect your three memories.":
+        status.text=puzzle.Failed?ChroniclePuzzleData.Score(puzzle.Board)+" / 6 clues match":!journal.Ready?"Collect your three memories.":
             !filled?"Fill all six places.":puzzle.Confirmed(shadow)?"Waiting for your sibling.":"Confirm your shared timeline.";
     }
     public void Close()

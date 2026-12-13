@@ -31,6 +31,12 @@ public sealed class ChroniclePuzzleData : ScriptableObject
         for(int i=0;i<6;i++) if(Location(board,i)<6) return false;
         return true;
     }
+    public static int Score(int board)
+    {
+        int a=Location(board,0),b=Location(board,1),c=Location(board,2),d=Location(board,3);
+        return (a<c?1:0)+(d==a+3?1:0)+(b<c?1:0)+(Location(board,4)==d+1?1:0)+
+            (Location(board,5)==11?1:0)+(b!=6?1:0);
+    }
     public bool Matches(int board)
     {
         for(int i=0;i<6;i++) if(Location(board,(int)solution[i])!=6+i) return false;

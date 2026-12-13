@@ -16,27 +16,27 @@ MonoBehaviour:
   - id: 0
     title: The Promise
     description: Two hands share a single candle. Neither will face the dark alone.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 2652e37614ec5fe4dbf5f2f0cdf66f76, type: 3}
   - id: 1
     title: The Letter
     description: A folded confession bears Father's unbroken seal.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 957dfa0da9926314590d166c06527a23, type: 3}
   - id: 2
     title: The Eclipse
     description: The sun disappears behind a silver rim above the manor.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 72b9b75307cd2e649a451521cdf24b98, type: 3}
   - id: 3
     title: The Betrayal
     description: A familiar voice speaks a secret meant for two.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 4044b1c5c49c7744f8362cb2471b48b1, type: 3}
   - id: 4
     title: The Departure
     description: A trunk sits on the carriage step. One seat is empty.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: 6574353345098f3419a5db4cf85535e8, type: 3}
   - id: 5
     title: The Reunion
     description: Two worn keys turn together in the old lock.
-    sprite: {fileID: 0}
+    sprite: {fileID: 21300000, guid: e538d10cb0068854ba38a59ca471dccc, type: 3}
   evidence:
   - evidenceId: L1
     requiredCharacterRole: 0

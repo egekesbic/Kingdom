@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.Reflection;
 using Unity.Netcode;
 using UnityEditor;
 using UnityEditor.Events;
@@ -21,14 +20,13 @@ public static class PuzzleDoorSetup
         if (Application.isPlaying || scene.name != "GameScene" || scene.isDirty)
             throw new InvalidOperationException("Open a saved GameScene in Edit Mode.");
         var roots = scene.GetRootGameObjects();
-        var paradox = roots.SelectMany(r=>r.GetComponentsInChildren<ParadoxController>(true)).Single();
+        var resonance = roots.SelectMany(r=>r.GetComponentsInChildren<ResonancePuzzleController>(true)).Single();
         var reflection = roots.SelectMany(r=>r.GetComponentsInChildren<ReflectionPuzzleController>(true)).Single();
         Undo.IncrementCurrentGroup();
         int group=Undo.GetCurrentGroup();
         try
         {
-            var evt=(UnityEvent)typeof(ParadoxController).GetField("onPuzzleCompleted",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(paradox);
-            Bind(Hall,InteractionAccess.Everyone,paradox,evt);
+            Bind(Hall,InteractionAccess.Everyone,resonance,resonance.onPuzzleCompleted);
             BindReflection(reflection);
             EditorSceneManager.MarkSceneDirty(scene);
             if(!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("GameScene save failed");
@@ -47,7 +45,7 @@ public static class PuzzleDoorSetup
         Bind(Mirror+"2.5 Z36",InteractionAccess.DarkOnly,puzzle,puzzle.onPuzzleCompleted);
     }
 
-    static void Bind(string path,InteractionAccess access,NetworkBehaviour puzzle,UnityEvent evt)
+    public static void Bind(string path,InteractionAccess access,NetworkBehaviour puzzle,UnityEvent evt)
     {
         var root=puzzle.gameObject.scene.GetRootGameObjects().Single(r=>r.name=="Mansion_Generated").transform.Find(path);
         if(!root || root.GetComponentInChildren<DoorInteractable>(true)) throw new InvalidOperationException(path);

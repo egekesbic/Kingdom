@@ -40,7 +40,7 @@ public sealed class ReflectionPuzzleController : NetworkBehaviour
     [Rpc(SendTo.Server,RequireOwnership=false)]
     void MoveRpc(int id,int delta,int epoch,RpcParams rpc=default)
     {
-        if(Done||epoch!=(snapshot.Value>>8)) return;
+        if(Done||Aligned||epoch!=(snapshot.Value>>8)) return;
         if(id==-1) { ResetTo(Stage); return; }
         bool shadow=rpc.Receive.SenderClientId!=NetworkManager.ServerClientId;
         if(id<0||id>3||((id&1)==1)!=shadow||(delta!=1&&delta!=-1)) return;

@@ -54,8 +54,9 @@ public sealed class RoleRestrictedDoor : MonoBehaviour, IInteractable
         if (!isActiveAndEnabled) return;
         bool solved = requiredPuzzleCompletion switch
         {
-            ParadoxController p when p && p.IsSpawned => p.Complete,
+            ResonancePuzzleController p when p && p.IsSpawned => p.Complete,
             ReflectionPuzzleController r when r && r.IsSpawned => r.Done,
+            SeparationPuzzleController s when s && s.IsSpawned => s.IsUnlocked(this),
             _ => false
         };
         CharacterRole? role = localRole && localRole.IsSpawned && localRole.IsOwner

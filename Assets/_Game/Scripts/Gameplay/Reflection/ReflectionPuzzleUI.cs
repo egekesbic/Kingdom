@@ -17,7 +17,7 @@ public class ReflectionPuzzleUI : MonoBehaviour
     {
         foreach(var image in GetComponentsInChildren<Image>(true))
         {
-            if(!image.sprite) continue;
+            if(!image.sprite||image==grid.impact||image.name=="Owner"||image.name=="Turn") continue;
             image.color=Color.white;
             if(image.name=="MirrorSurface" || image.name=="LockIcon")
                 foreach(Transform detail in image.transform) detail.gameObject.SetActive(false);
@@ -50,11 +50,11 @@ public class ReflectionPuzzleUI : MonoBehaviour
     void UpdateSelection()
     {
         int link=puzzle.stages[puzzle.Stage].links[chosen];
-        selection.text="Mirror "+(chosen+1)+(link==0?"  /  Independent":(link<0?"  /  Opposite to ":"  /  Turns with ")+Mathf.Abs(link));
+        selection.text="Mirror "+(chosen+1)+(link==0?"    <   >":(link<0?"  /  Opposite to ":"  /  Turns with ")+Mathf.Abs(link));
         for(int i=0;i<4;i++) grid.mirrors[4*puzzle.Stage+i].selected.enabled=i==chosen;
     }
-    public void Left()=>puzzle.Move(chosen,-1);
-    public void Right()=>puzzle.Move(chosen,1);
+    public void Left(){if(!puzzle.Aligned)puzzle.Move(chosen,-1);}
+    public void Right(){if(!puzzle.Aligned)puzzle.Move(chosen,1);}
     public void ResetStage()=>puzzle.Move(-1,0);
     public void Refresh(){ if(opened&&!puzzle.Done) Render(true); }
     void Render(bool animate)

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa768bc3cbfcda45aa5c41b60c5d02f, type: 3}
+  m_Name: Resonance
+  m_EditorClassIdentifier: Assembly-CSharp::ResonancePuzzleData
+  introductionPeriod: 5.8
+  normalPeriod: 4
+  advancedPeriod: 3.5
+  partnerPeriodMultiplier: 1.14
+  introductionWindow: 90
+  normalWindow: 70
+  advancedWindow: 68
+  finalWindow: 110
+  failedInputCooldown: 0.45
+  transitionDuration: 0.5
+  finalTolerance: 1.35
+  latencyAllowance: 0.45
+  requiredRounds: 5

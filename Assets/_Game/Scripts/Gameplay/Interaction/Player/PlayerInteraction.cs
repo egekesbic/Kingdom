@@ -26,6 +26,18 @@ public class PlayerInteraction : NetworkBehaviour
     private Component focusedComponent;
     private InteractionContext focusedContext;
     private string prompt;
+    private IHoldInteractable holding;
+
+    private void EndHold()
+    {
+        var old = holding;
+        holding = null;
+        if (old != null && focusedComponent) old.EndHold(focusedContext);
+    }
+
+    private void OnDisable() => ClearFocus();
+    private void OnApplicationFocus(bool active) { if (!active) ClearFocus(); }
+    public override void OnLostOwnership() => ClearFocus();
 
     private void Awake()
     {
@@ -107,6 +119,9 @@ public class PlayerInteraction : NetworkBehaviour
             OnInteractionPromptChanged?.Invoke(prompt);
         }
 
+        bool down = interactAction != null ? interactAction.IsPressed() :
+            Keyboard.current != null && Keyboard.current.eKey.isPressed;
+        if (holding != null && (!down || !holding.CanInteract(context))) EndHold();
         bool pressed = interactAction != null ? interactAction.WasPressedThisFrame() :
             Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         if (!pressed || focused == null) return;
@@ -119,7 +134,13 @@ public class PlayerInteraction : NetworkBehaviour
         OnInteractionStarted?.Invoke(target);
         try
         {
-            target.Interact(context);
+            if (target is IHoldInteractable hold)
+            {
+                if (!down || holding != null) return;
+                holding = hold;
+                hold.BeginHold(context);
+            }
+            else target.Interact(context);
             OnInteractionCompleted?.Invoke(target);
         }
         catch (Exception exception)
@@ -131,6 +152,7 @@ public class PlayerInteraction : NetworkBehaviour
 
     private void ClearFocus()
     {
+        EndHold();
         if (focusedComponent != null && focused is IInteractionFocusable focusable)
             focusable.OnFocusExit(focusedContext);
         bool changed = focused != null;

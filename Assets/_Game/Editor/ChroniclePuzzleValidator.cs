@@ -37,7 +37,7 @@ public static class ChroniclePuzzleValidator
             if(l) light++;
             if(d) dark++;
             if(l&&d) both++;
-            if(!Filled(board)||data.Matches(board)!=(l&&d)) throw new Exception("Clues disagree with solution");
+            if((ChroniclePuzzleData.Score(board)==6)!=(l&&d)||!Filled(board)||data.Matches(board)!=(l&&d)) throw new Exception("Clues disagree with solution");
         }
         Visit(0,0,Start);
         string report=$"Chronicle: {total} orders, Light {light}, Dark {dark}, combined {both}";
